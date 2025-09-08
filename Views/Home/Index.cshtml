@@ -1,0 +1,74 @@
+﻿@model MALAN_BRAYAN_ACTIVIDAD_AUTONOMA_CS.Models.ProductPage
+@{
+    ViewData["Title"] = "Lista de Productos";
+    var categories = (List<string>)(ViewBag.Categories ?? new List<string>());
+}
+
+<div class="container">
+    <h1 class="mb-3">Lista de Productos</h1>
+
+    <form method="get" class="row g-2 align-items-end mb-3">
+        <div class="col-auto">
+            <label class="form-label mb-1">Categoría</label>
+            <select name="category" class="form-select">
+                <option value="">(Todas)</option>
+                @foreach (var c in categories)
+                {
+                    <option value="@c" selected="@(Model.Category == c ? "selected" : null)">@c</option>
+                }
+            </select>
+        </div>
+        <div class="col-auto">
+            <label class="form-label mb-1">Cantidad de Productos</label>
+            <input type="number" class="form-control" name="pageSize" value="@Model.PageSize" min="4" max="24" />
+        </div>
+        <div class="col-auto">
+            <button class="btn btn-primary">Aplicar</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Quitar filtro</a>
+        </div>
+    </form>
+
+    <div class="d-flex flex-wrap justify-content-center gap-4">
+        @foreach (var product in Model.Items)
+        {
+            <div class="card shadow-sm" style="width: 18rem;">
+                <img src="@product.Image" alt="@product.Title" class="card-img-top p-3" style="height:200px;object-fit:contain;" />
+                <div class="card-body">
+                    <h6 class="card-title">@product.Title</h6>
+                    <p class="card-text text-muted" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                        @product.Description
+                    </p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="fw-bold">$ @product.Price</span>
+                        <a asp-action="Details" asp-route-id="@product.Id" class="btn btn-sm btn-primary">Ver detalles</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <nav class="mt-4 d-flex justify-content-center">
+        <ul class="pagination">
+            <li class="page-item @(Model.HasPrev ? "" : "disabled")">
+                <a class="page-link"
+                   asp-action="Index"
+                   asp-route-page="@(Model.Page - 1)"
+                   asp-route-pageSize="@Model.PageSize"
+                   asp-route-category="@Model.Category">Anterior</a>
+            </li>
+            @{
+                var totalPages = (int)Math.Ceiling((double)Model.TotalCount / Model.PageSize);
+            }
+            <li class="page-item disabled">
+                <span class="page-link">@Model.Page / @totalPages</span>
+            </li>
+            <li class="page-item @(Model.HasNext ? "" : "disabled")">
+                <a class="page-link"
+                   asp-action="Index"
+                   asp-route-page="@(Model.Page + 1)"
+                   asp-route-pageSize="@Model.PageSize"
+                   asp-route-category="@Model.Category">Siguiente</a>
+            </li>
+        </ul>
+    </nav>
+</div>

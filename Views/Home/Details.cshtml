@@ -1,0 +1,23 @@
+﻿@model MALAN_BRAYAN_ACTIVIDAD_AUTONOMA_CS.Models.Product
+@{
+    ViewData["Title"] = "Detalle del Producto";
+}
+
+<div class="container" style="max-width: 960px;">
+    <a asp-action="Index" class="btn btn-outline-secondary mb-3">← Volver</a>
+
+    <div class="card shadow-sm">
+        <div class="row g-0">
+            <div class="col-md-5 d-flex justify-content-center align-items-center p-3">
+                <img src="@Model.Image" alt="@Model.Title" class="img-fluid" style="max-height:320px;object-fit:contain;" />
+            </div>
+            <div class="col-md-7">
+                <div class="card-body">
+                    <h3 class="card-title">@Model.Title</h3>
+                    <h5 class="text-primary mb-3">$ @Model.Price</h5>
+                    <p class="card-text">@Model.Description</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
